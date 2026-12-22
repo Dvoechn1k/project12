@@ -17,7 +17,6 @@
 </head>
 <body id="top">
 
-  <!-- Шапка сайта -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="logo" aria-label="KRAFT AUDIO на главную">
@@ -47,10 +46,8 @@
     </div>
   </header>
 
-  <!-- Основное содержимое -->
   <main>
 
-    <!-- Hero-секция -->
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -70,7 +67,6 @@
       </div>
     </section>
 
-    <!-- Секция 1: Каталог товаров -->
     <section class="section" id="catalog">
       <div class="container">
         <div class="section-head">
@@ -98,10 +94,8 @@
           </div>
         </div>
 
-        <!-- Сетка товаров (заполняется через DOM в JS) -->
         <div class="products-grid" id="productsGrid" aria-live="polite"></div>
 
-        <!-- Добавление карточки в каталог и таблицу -->
         <details class="admin-panel">
           <summary class="admin-summary">+ Добавить новую позицию в каталог</summary>
           <form class="add-product-form" id="addProductForm" novalidate>
@@ -155,7 +149,6 @@
       </div>
     </section>
 
-    <!-- Секция 2: Интерактивная таблица -->
     <section class="section section-alt" id="specs">
       <div class="container">
         <div class="section-head">
@@ -186,14 +179,13 @@
                 <th>Материалы / Защита</th>
               </tr>
             </thead>
-            <!-- Строки таблицы генерируются динамически через JS -->
+
             <tbody id="specsTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- Секция 3: Информация об авторе (ЗАМЕНИТЬ НА СВОИ ДАННЫЕ) -->
     <section class="section" id="about">
       <div class="container">
         <div class="author-card">
@@ -299,7 +291,6 @@
 
   </main>
 
-  <!-- Подвал сайта -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© 2026 KRAFT AUDIO. Итоговый проект по дисциплине «Вёрстка WEB-страниц».</p>
@@ -307,7 +298,6 @@
     </div>
   </footer>
 
-  <!-- Модальное окно корзины -->
   <div class="modal-backdrop" id="cartModal" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
       <div class="modal-header">
@@ -325,7 +315,6 @@
     </div>
   </div>
 
-  <!-- Всплывающее уведомление -->
   <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
 
 </body>
