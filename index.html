@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRAFT AUDIO — Магазин студийной техники и гаджетов</title>
+  <meta name="description" content="Интерактивный каталог аудиотехники, умных часов и аксессуаров. Итоговый проект по дисциплине Вёрстка WEB-страниц.">
+  <meta name="keywords" content="магазин техники, каталог гаджетов, наушники, смарт-часы, вёрстка">
+  
+  <meta property="og:title" content="KRAFT AUDIO — Каталог техники и гаджетов">
+  <meta property="og:description" content="Интерактивный каталог товаров с динамическими категориями, корзиной, сравнением моделей и формой заказа.">
+  <meta property="og:type" content="website">
+  
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body id="top">
+
+  <!-- Шапка сайта -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="KRAFT AUDIO на главную">
+        <span class="logo-mark">KA</span> KRAFT AUDIO
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#catalog" class="nav-link">Каталог</a></li>
+          <li><a href="#specs" class="nav-link">Сравнение</a></li>
+          <li><a href="#about" class="nav-link">Об авторе</a></li>
+          <li><a href="#order" class="nav-link">Заказ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-icon" id="themeToggle" aria-label="Переключить тему оформления" title="Сменить тему">
+          ◑
+        </button>
+        <button type="button" class="btn btn-outline cart-trigger" id="openCartBtn" aria-label="Открыть корзину">
+          Корзина <span class="badge" id="cartCount">0</span>
+        </button>
+        <button type="button" class="btn btn-icon burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основное содержимое -->
+  <main>
+
+    <!-- Hero-секция -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">INDUSTRIAL SERIES // 2026</span>
+          <h1>Инженерная точность в каждом устройстве</h1>
+          <p class="hero-desc">
+            Акустические системы, хронографы и силовые аксессуары в металлическом корпусе. Подберите конфигурацию под ваши задачи.
+          </p>
+          <div class="hero-buttons">
+            <a href="#catalog" class="btn btn-primary">Открыть каталог</a>
+            <a href="#specs" class="btn btn-secondary">Таблица параметров</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/images/hero-banner.webp" alt="Студийные наушники и хронограф на тёмной поверхности" width="540" height="400">
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 1: Каталог товаров -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Каталог оборудования</h2>
+            <p class="section-subtitle">Категории и таблица обновляются автоматически при добавлении или удалении позиций</p>
+          </div>
+          <div class="catalog-stats">
+            Позиций в выдаче: <strong id="visibleProductsCount">0</strong>
+          </div>
+        </div>
+
+        <!-- Панель управления -->
+        <div class="controls-bar">
+          <div class="filter-tabs" id="categoryTabs" role="group" aria-label="Фильтр по категориям"></div>
+
+          <div class="search-box">
+            <label for="searchInput" class="visually-hidden">Поиск товара по названию</label>
+            <input type="text" id="searchInput" class="input-field" placeholder="Поиск по модели или описанию...">
+          </div>
+
+          <div class="price-filter">
+            <label for="maxPriceInput">Бюджет до (₽):</label>
+            <input type="number" id="maxPriceInput" class="input-field input-small" min="500" max="100000" step="500" placeholder="50000">
+          </div>
+        </div>
+
+        <!-- Сетка товаров (заполняется через DOM в JS) -->
+        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+
+        <!-- Добавление карточки в каталог и таблицу -->
+        <details class="admin-panel">
+          <summary class="admin-summary">+ Добавить новую позицию в каталог</summary>
+          <form class="add-product-form" id="addProductForm" novalidate>
+            <div class="form-row-inline">
+              <div class="form-group">
+                <label for="newProdTitle">Название модели *</label>
+                <input type="text" id="newProdTitle" class="input-field" placeholder="Например: DAC Amp Mini" required>
+              </div>
+              <div class="form-group">
+                <label for="newProdCategory">Категория (любая) *</label>
+                <input type="text" id="newProdCategory" class="input-field" placeholder="Например: Микрофоны" required>
+              </div>
+              <div class="form-group">
+                <label for="newProdPrice">Цена (₽) *</label>
+                <input type="number" id="newProdPrice" class="input-field" min="100" max="200000" placeholder="4500" required>
+              </div>
+              <div class="form-group">
+                <label for="newProdImage">URL изображения</label>
+                <input type="url" id="newProdImage" class="input-field" placeholder="https://example.com">
+              </div>
+            </div>
+
+            <div class="form-row-inline">
+              <div class="form-group">
+                <label for="newProdDesc">Краткое описание *</label>
+                <input type="text" id="newProdDesc" class="input-field" placeholder="Алюминиевый корпус, ЦАП 32-бит" required>
+              </div>
+              <div class="form-group">
+                <label for="newProdAutonomy">Автономность / Интерфейс</label>
+                <input type="text" id="newProdAutonomy" class="input-field" placeholder="USB-C / Bluetooth 5.3">
+              </div>
+              <div class="form-group">
+                <label for="newProdBuild">Материалы / Защита</label>
+                <input type="text" id="newProdBuild" class="input-field" placeholder="Алюминий, IPX4">
+              </div>
+              <div class="form-group">
+                <label for="newProdStock">Наличие на складе</label>
+                <select id="newProdStock" class="input-field">
+                  <option value="true">В наличии</option>
+                  <option value="false">Под заказ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions-inline">
+              <button type="submit" class="btn btn-primary">Создать карточку</button>
+              <span class="form-feedback" id="addProductFeedback" role="status"></span>
+            </div>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <!-- Секция 2: Интерактивная таблица -->
+    <section class="section section-alt" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Спецификация моделей</h2>
+            <p class="section-subtitle">Кликните по строке для выделения или измените статус складского наличия</p>
+          </div>
+          <div class="table-controls">
+            <label class="checkbox-label">
+              <input type="checkbox" id="onlyInStockCheck">
+              <span>Только в наличии на складе</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="specs-table" id="specsTable">
+            <thead>
+              <tr>
+                <th rowspan="2">Модель устройства</th>
+                <th rowspan="2">Категория</th>
+                <th colspan="2">Технические характеристики</th>
+                <th rowspan="2">Цена, ₽</th>
+                <th rowspan="2">Статус</th>
+              </tr>
+              <tr>
+                <th>Автономность / Интерфейс</th>
+                <th>Материалы / Защита</th>
+              </tr>
+            </thead>
+            <!-- Строки таблицы генерируются динамически через JS -->
+            <tbody id="specsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 3: Информация об авторе (ЗАМЕНИТЬ НА СВОИ ДАННЫЕ) -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="author-card">
+          <img src="assets/images/avatar.webp" alt="Фотография автора проекта" class="author-avatar" width="140" height="140" loading="lazy">
+          <div class="author-info">
+            <span class="hero-tag">РАЗРАБОТЧИК ПРОЕКТА</span>
+            <h2>Вершинин Андрей</h2>
+            <ul class="author-meta">
+              <li><strong>Группа:</strong> БПИ-24-РП-2</li>
+              <li><strong>Город:</strong> Москва</li>
+              <li><strong>Увлечения:</strong> Сладко поспать и покушать</li>
+              <li><strong>Любимые предметы:</strong> Вёрстка, питон, джава, с++</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 4: Форма заказа -->
+    <section class="section section-alt" id="order">
+      <div class="container order-layout">
+        <div class="order-info">
+          <h2>Оформление заказа</h2>
+          <p>Укажите контактные данные и параметры доставки. После проверки формы заявка будет передана в обработку.</p>
+          <div class="cart-preview-box">
+            <h3>Состав заказа (<span id="orderCartCount">0</span>)</h3>
+            <div id="orderCartSummary" class="order-summary-list">
+              <p class="empty-note">Корзина пуста. Добавьте позиции из каталога выше.</p>
+            </div>
+            <div class="order-total">
+              Итого к оплате: <strong id="orderTotalPrice">0 ₽</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="order-form" id="orderForm" novalidate>
+          <div class="form-group">
+            <label for="customerName">Имя и фамилия получателя *</label>
+            <input type="text" id="customerName" name="customerName" class="input-field" placeholder="Введите ФИО" required>
+            <span class="error-text" id="nameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Электронная почта *</label>
+            <input type="email" id="customerEmail" name="customerEmail" class="input-field" placeholder="name@domain.ru" required>
+            <span class="error-text" id="emailError"></span>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="giftBoxes">Подарочных кейсов (0–10)</label>
+              <input type="number" id="giftBoxes" name="giftBoxes" class="input-field" min="0" max="10" value="0" placeholder="0" required>
+              <span class="error-text" id="boxesError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="deliveryCity">Регион доставки</label>
+              <select id="deliveryCity" name="deliveryCity" class="input-field">
+                <option value="msk">Москва и МО</option>
+                <option value="spb">Санкт-Петербург</option>
+                <option value="kzn">Казань</option>
+                <option value="ekb">Екатеринбург</option>
+                <option value="other">Другой город РФ</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend>Способ получения</legend>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="deliveryType" value="courier" checked>
+                <span>Курьерская доставка</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="deliveryType" value="pickup">
+                <span>Пункт выдачи заказов</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="orderComment">Комментарий к заказу</label>
+            <textarea id="orderComment" name="orderComment" class="input-field" rows="3" placeholder="Пожелания по времени доставки..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="agreeTerms" name="agreeTerms" checked required>
+              <span>Согласен с условиями обработки персональных данных *</span>
+            </label>
+            <span class="error-text" id="agreeError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitOrderBtn" disabled>
+            Подтвердить заказ
+          </button>
+
+          <div class="form-banner" id="orderBanner" role="alert" hidden></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 KRAFT AUDIO. Итоговый проект по дисциплине «Вёрстка WEB-страниц».</p>
+      <a href="#top" class="footer-link">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- Модальное окно корзины -->
+  <div class="modal-backdrop" id="cartModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+      <div class="modal-header">
+        <h3 id="cartModalTitle">Корзина покупок</h3>
+        <button type="button" class="btn btn-icon" id="closeCartBtn" aria-label="Закрыть корзину">✕</button>
+      </div>
+      <div class="modal-body" id="cartItemsContainer"></div>
+      <div class="modal-footer">
+        <div class="modal-total">Итого: <strong id="modalTotalPrice">0 ₽</strong></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="clearCartBtn">Очистить</button>
+          <a href="#order" class="btn btn-primary" id="goToOrderBtn">Оформить</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
+
+</body>
+</html>
